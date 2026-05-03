@@ -15,7 +15,7 @@ export function onMouseDown(event) {
             (y > tower.y - tower.height / 2) && 
             (y < tower.y + tower.height / 2)
         )  {
-            
+            tower.upgrade()
         }
     })
 }

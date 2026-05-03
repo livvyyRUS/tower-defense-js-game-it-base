@@ -12,6 +12,7 @@ export function updateEnemies() {
         let result = enemy.move()
         if (enemy.hp <= 0) {
             itemsToDelete.push(index)
+            Player.money += enemy.reward
         }
         else if (!result) {
             itemsToDelete.push(index)
