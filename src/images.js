@@ -1,6 +1,5 @@
 export const background = new Image();
 background.src = "/assets/background.png"; 
 
-background.onload = () => {
-    console.log("Изображение загружено и готово к использованию");
-};
+export const enemy_img = new Image();
+enemy_img.src = "/assets/enemy.png"; 

@@ -1,5 +1,5 @@
-class Enemy {
-    constructor(hp, speed, path) {
+export class Enemy {
+    constructor(hp, speed, path, image) {
         /**
          * Здоровье
          * @type {integer}
@@ -15,6 +15,11 @@ class Enemy {
          * @type {Array<{x: number, y: number}>}
          */
         this.path = path
+        /**
+         * Массив точек, из которых состоит путь
+         * @type {HTMLImageElement}
+         */
+        this.image = image
         /**
          * Координата x
          * @type {integer}
@@ -38,7 +43,7 @@ class Enemy {
      */
     move() {
         // Если дошли до конца пути, прекращаем движение
-        if (this.point >= this.path.length - 1) return;
+        if (this.point >= this.path.length - 1) return false;
 
         // Целевая точка, к которой движемся
         const target = this.path[this.point + 1];
@@ -58,5 +63,6 @@ class Enemy {
             this.x += (dx / distance) * this.speed;
             this.y += (dy / distance) * this.speed;
         }
+        return true
     }
 }

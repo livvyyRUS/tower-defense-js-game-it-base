@@ -1,3 +1,5 @@
-export function update() {
+import { updateEnemies } from "./updateEnemies.js";
 
+export function update() {
+    updateEnemies()
 }
