@@ -8,5 +8,6 @@ export function drawInterface() {
     ctx.font = '60px serif';
     ctx.fillStyle = '#FFFFE0';
 
-    ctx.fillText(`${Player.hp}❤️`, GAME_WIDTH - GAME_WIDTH / 10, GAME_HEIGHT / 20);
+    ctx.fillText(`${Player.hp} ❤️`, GAME_WIDTH - GAME_WIDTH / 9, GAME_HEIGHT - GAME_HEIGHT / 50);
+    ctx.fillText(`${Player.money} $`, 20, GAME_HEIGHT - GAME_HEIGHT / 50);
 }

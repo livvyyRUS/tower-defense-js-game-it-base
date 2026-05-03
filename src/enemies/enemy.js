@@ -1,5 +1,7 @@
+import { ctx } from "../modules.js";
+
 export class Enemy {
-    constructor(hp, speed, path, image) {
+    constructor(hp, speed, path, image, reward) {
         /**
          * Здоровье
          * @type {integer}
@@ -36,6 +38,8 @@ export class Enemy {
          * @type {integer}
          */
         this.point = 0
+
+        this.reward = reward
     }
 
     /**
@@ -64,5 +68,13 @@ export class Enemy {
             this.y += (dy / distance) * this.speed;
         }
         return true
+    }
+
+    draw() {
+        ctx.drawImage(
+            this.image,
+            this.x - this.image.width / 2,
+            this.y - this.image.height / 2,
+        );
     }
 }

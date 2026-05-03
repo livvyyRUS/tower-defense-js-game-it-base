@@ -4,10 +4,6 @@ import { Enemy } from "../enemies/enemy.js";
 
 export function drawEnemies() {
   enemies.forEach((enemy, index) => {
-    ctx.drawImage(
-      enemy.image,
-      enemy.x - enemy.image.width / 2,
-      enemy.y - enemy.image.height / 2,
-    );
+    enemy.draw()
   });
 }

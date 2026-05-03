@@ -4,14 +4,20 @@ import { Enemy } from "../enemies/enemy.js"
 import { Player } from "../player.js"
 
 export function updateEnemies() {
+
+    
     let itemsToDelete = []
 
     enemies.forEach((enemy, index) => {
         let result = enemy.move()
-        if (!result) {
+        if (enemy.hp <= 0) {
+            itemsToDelete.push(index)
+        }
+        else if (!result) {
             itemsToDelete.push(index)
             Player.hp--
         }
+        
     })
 
     itemsToDelete = itemsToDelete.reverse()
