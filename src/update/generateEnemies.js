@@ -4,7 +4,6 @@ import { Enemy } from "../enemies/enemy.js"
 import { Level } from "../level.js"
 import { generateRandomPath } from "../enemies/paths.js"
 import { enemy_img } from "../images.js"
-import { baseLevel } from "../level.js"
 
 export function generateEnemies() {
     Level.count++
@@ -18,14 +17,12 @@ function generateEnemy() {
     let totalEnemies = Level.easyEnemies + Level.mediumEnemies + Level.hardEnemies
 
     if (totalEnemies <= 0) {
-        baseLevel.easyEnemies += 3
-        baseLevel.mediumEnemies += 2
-        baseLevel.hardEnemies += 1
-        baseLevel.interval *= 0.9
-
-        baseLevel.level += 1
-
-        Object.assign(Level, baseLevel)
+        Level.easyEnemies += 3
+        Level.mediumEnemies += 2
+        Level.hardEnemies += 1
+        Level.interval *= 0.9
+        Level.level += 1
+        return
     }
 
     let randomNum = Math.floor(Math.random() * totalEnemies)
