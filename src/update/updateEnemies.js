@@ -13,6 +13,7 @@ export function updateEnemies() {
         if (enemy.hp <= 0) {
             itemsToDelete.push(index)
             Player.money += enemy.reward
+            Player.score += enemy.reward
         }
         else if (!result) {
             itemsToDelete.push(index)

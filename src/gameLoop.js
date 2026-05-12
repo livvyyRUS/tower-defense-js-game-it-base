@@ -1,7 +1,7 @@
 import { draw } from "./draw/draw.js";
 import { update } from "./update/update.js";
 import { Player } from "./player.js";
-import { drawEnd } from "./draw/drawEnd.js";
+import { setSTATE, STATE } from "./config.js";
 
 export function gameLoop() {
     update();
@@ -9,8 +9,7 @@ export function gameLoop() {
     draw();
 
     if (Player.hp <= 0) {
-        drawEnd();
-    } else {
-        requestAnimationFrame(gameLoop);
+        setSTATE("menu")
     }
+    requestAnimationFrame(gameLoop);
 }

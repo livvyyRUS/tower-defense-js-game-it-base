@@ -15,3 +15,7 @@ export let baseLevel = {
     interval: 300,
     count: 0
 }
+
+export function resetLevel() {
+    Level = baseLevel
+}
