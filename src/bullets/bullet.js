@@ -16,7 +16,6 @@ export class Bullet {
     }
 
     update() {
-        // Если цель умерла или пропала из массива
         if (!this.target || this.target.hp <= 0 || !enemies.includes(this.target)) {
             this.isDead = true
             return
@@ -26,7 +25,6 @@ export class Bullet {
         let dy = this.target.y - this.y
         let dist = Math.sqrt(dx * dx + dy * dy)
 
-        // Когда пуля визуально долетает до цели, удаляем её
         if (dist < this.speed) {
             let ind = enemies.indexOf(this.target)
             if (ind != -1) {
@@ -36,7 +34,6 @@ export class Bullet {
             return
         }
 
-        // Двигаем пулю к врагу
         this.x += (dx / dist) * this.speed
         this.y += (dy / dist) * this.speed
     }
